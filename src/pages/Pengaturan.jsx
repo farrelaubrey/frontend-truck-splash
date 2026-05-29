@@ -8,10 +8,9 @@ export default function Pengaturan() {
     <div className="flex bg-[#F8FAFC] min-h-screen">
       <Sidebar />
 
-      {/* Padding dikurangi dari p-10 ke p-8 */}
       <main className="flex-1 ml-64 p-8 overflow-y-auto">
         <div className="max-w-4xl">
-          {/* HEADER NAVIGASI - Ukuran teks disesuaikan */}
+          {/* HEADER NAVIGASI */}
           <div className="flex items-center gap-3 mb-8">
             <h2 
               className={`text-2xl font-black cursor-pointer transition-all ${view === 'main' ? 'text-[#0f172a]' : 'text-slate-300 hover:text-slate-500'}`}
@@ -37,7 +36,7 @@ export default function Pengaturan() {
                 <div className="flex justify-between items-start mb-8">
                   <div>
                     <h3 className="text-lg font-black text-[#0f172a] tracking-tight">Profil Pengguna</h3>
-                    <p className="text-xs text-slate-400 mt-0.5 font-medium">Informasi identitas pribadi Anda.</p>
+                    <p className="text-xs text-slate-400 mt-0.5 font-medium">Informasi identitas pribadi Anda sebagai pemilik usaha.</p>
                   </div>
                   <button 
                     onClick={() => setView("edit-profil")}
@@ -47,21 +46,21 @@ export default function Pengaturan() {
                   </button>
                 </div>
                 <div className="flex items-center gap-8">
-                  <div className="w-20 h-20 bg-[#0f172a] rounded-2xl flex items-center justify-center text-white text-xl font-black shadow-md">
+                  <div className="w-20 h-20 bg-[#0f172a] rounded-2xl flex items-center justify-center text-white text-xl font-black shadow-md uppercase">
                     BS
                   </div>
                   <div className="grid grid-cols-3 gap-8 flex-1">
                     <div>
-                      <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Nama Lengkap</p>
+                      <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Nama Pemilik</p>
                       <p className="text-sm font-bold text-[#0f172a]">Budi Setiawan</p>
                     </div>
                     <div>
                       <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Email</p>
-                      <p className="text-sm font-bold text-[#0f172a]">budi@umkm.id</p>
+                      <p className="text-sm font-bold text-[#0f172a]">budi.setiawan@gmail.com</p>
                     </div>
                     <div>
                       <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Telepon</p>
-                      <p className="text-sm font-bold text-[#0f172a]">+62 812-3456</p>
+                      <p className="text-sm font-bold text-[#0f172a]">+62 812-9988-7766</p>
                     </div>
                   </div>
                 </div>
@@ -72,7 +71,7 @@ export default function Pengaturan() {
                 <div className="flex justify-between items-start mb-8">
                   <div>
                     <h3 className="text-lg font-black text-[#0f172a] tracking-tight">Informasi Bisnis</h3>
-                    <p className="text-xs text-slate-400 mt-0.5 font-medium">Detail entitas bisnis Anda.</p>
+                    <p className="text-xs text-slate-400 mt-0.5 font-medium">Detail entitas bisnis yang sedang berjalan.</p>
                   </div>
                   <button 
                     onClick={() => setView("edit-bisnis")}
@@ -84,15 +83,15 @@ export default function Pengaturan() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-[#f8fafc] p-5 rounded-xl border border-slate-100 col-span-2">
                     <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Nama Bisnis</p>
-                    <p className="text-base font-black text-[#0f172a]">Toko Kelontong Berkah</p>
+                    <p className="text-base font-black text-[#0f172a]">Warung Makan Sedap Rasa</p>
                   </div>
                   <div className="bg-[#f8fafc] p-5 rounded-xl border border-slate-100">
-                    <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Kategori</p>
-                    <p className="text-sm font-bold text-[#0f172a]">Mikro / Ritel</p>
+                    <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Kategori Usaha</p>
+                    <p className="text-sm font-bold text-[#0f172a]">Kuliner / Warung Makan</p>
                   </div>
                   <div className="bg-[#f8fafc] p-5 rounded-xl border border-slate-100">
-                    <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Wilayah</p>
-                    <p className="text-sm font-bold text-[#0f172a]">Jakarta Pusat</p>
+                    <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest mb-1">Lokasi Operasional</p>
+                    <p className="text-sm font-bold text-[#0f172a]">Malang, Jawa Timur</p>
                   </div>
                 </div>
               </div>
@@ -123,19 +122,19 @@ export default function Pengaturan() {
                       <input type="text" defaultValue="Budi Setiawan" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
                     </div>
                     <div>
-                      <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Email</label>
-                      <input type="email" defaultValue="budi@umkm.id" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
+                      <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Email Terdaftar</label>
+                      <input type="email" defaultValue="budi.setiawan@gmail.com" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
                     </div>
                     <div>
-                      <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">WhatsApp</label>
+                      <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Nomor WhatsApp</label>
                       <div className="flex items-center bg-[#f8fafc] rounded-xl px-4 focus-within:ring-2 focus-within:ring-green-500/20">
                         <span className="text-slate-400 text-xs font-black mr-2">+62</span>
-                        <input type="text" defaultValue="81234567890" className="w-full bg-transparent border-none py-3.5 text-xs font-bold text-[#0f172a] focus:ring-0" />
+                        <input type="text" defaultValue="81299887766" className="w-full bg-transparent border-none py-3.5 text-xs font-bold text-[#0f172a] focus:ring-0" />
                       </div>
                     </div>
                   </div>
                   <div className="mt-8 flex gap-3">
-                    <button onClick={() => setView("main")} className="flex-[2] bg-[#0f172a] text-white py-3.5 rounded-xl font-black text-[10px] hover:bg-slate-800 transition-all">SIMPAN</button>
+                    <button onClick={() => setView("main")} className="flex-[2] bg-[#0f172a] text-white py-3.5 rounded-xl font-black text-[10px] hover:bg-slate-800 transition-all">SIMPAN PERUBAHAN</button>
                     <button onClick={() => setView("main")} className="flex-1 bg-white text-slate-400 py-3.5 rounded-xl font-black text-[10px] border border-slate-200 hover:bg-slate-50">BATAL</button>
                   </div>
                 </div>
@@ -152,33 +151,38 @@ export default function Pengaturan() {
                     <div className="w-10 h-10 bg-green-500 text-white rounded-xl flex items-center justify-center mb-6 shadow-md shadow-green-500/20">
                       <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     </div>
-                    <h4 className="text-xl font-black mb-2 leading-tight">Data Bisnis</h4>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">Perubahan akan melalui proses validasi sistem.</p>
+                    <h4 className="text-xl font-black mb-2 leading-tight">Data Operasional</h4>
+                    <p className="text-[11px] text-slate-400 leading-relaxed">Perubahan data bisnis memerlukan tinjauan admin dalam 1x24 jam.</p>
                   </div>
                 </div>
               </div>
 
               <div className="flex-1 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
                 <div className="grid grid-cols-2 gap-5">
-                  <div className="col-span-1">
-                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Nama Bisnis</label>
-                    <input type="text" defaultValue="Toko Berkah" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
+                  <div className="col-span-2">
+                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Nama Bisnis (UMKM)</label>
+                    <input type="text" defaultValue="Warung Makan Sedap Rasa" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
                   </div>
                   <div className="col-span-1">
-                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Kategori</label>
+                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Kategori Utama</label>
                     <select className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20">
-                      <option>Mikro / Ritel</option>
-                      <option>Jasa Kuliner</option>
+                      <option>Kuliner / Warung Makan</option>
+                      <option>Ritel / Toko Kelontong</option>
+                      <option>Jasa Mikro</option>
                     </select>
                   </div>
+                  <div className="col-span-1">
+                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Kota Operasional</label>
+                    <input type="text" defaultValue="Malang" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-green-500/20" />
+                  </div>
                   <div className="col-span-2">
-                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Alamat</label>
-                    <textarea rows="3" defaultValue="Jl. Merdeka No. 123, Jakarta" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] resize-none focus:ring-2 focus:ring-green-500/20"></textarea>
+                    <label className="text-[9px] text-slate-400 font-black uppercase mb-2 block tracking-widest">Alamat Lengkap Usaha</label>
+                    <textarea rows="3" defaultValue="Jl. Sukarno Hatta No. 45, Lowokwaru, Malang" className="w-full bg-[#f8fafc] border-none rounded-xl p-3.5 text-xs font-bold text-[#0f172a] resize-none focus:ring-2 focus:ring-green-500/20"></textarea>
                   </div>
                 </div>
                 <div className="mt-8 flex justify-end gap-4 items-center">
                   <button onClick={() => setView("main")} className="text-slate-400 text-[10px] font-black hover:text-[#0f172a]">BATAL</button>
-                  <button onClick={() => setView("main")} className="bg-green-600 text-white px-8 py-3.5 rounded-xl font-black text-[10px] shadow-md hover:bg-green-700 transition-all">SIMPAN</button>
+                  <button onClick={() => setView("main")} className="bg-green-600 text-white px-8 py-3.5 rounded-xl font-black text-[10px] shadow-md hover:bg-green-700 transition-all">SIMPAN DATA</button>
                 </div>
               </div>
             </div>

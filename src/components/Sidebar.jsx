@@ -12,11 +12,6 @@ export function Sidebar() {
   ];
 
   return (
-    /* PERUBAHAN UTAMA:
-      - fixed top-0 left-0: Mengunci posisi di pojok kiri atas layar.
-      - h-screen: Memastikan tinggi sidebar selalu penuh setinggi layar.
-      - z-50: Memastikan sidebar berada di atas elemen konten lainnya.
-    */
     <div className="fixed top-0 left-0 w-64 h-screen bg-[#f8fafc] p-6 border-r border-gray-100 flex-shrink-0 z-50">
       <div className="mb-10 px-2">
         <h1 className="text-xl font-bold text-[#0f172a]">Truck Splash</h1>
@@ -24,10 +19,13 @@ export function Sidebar() {
       
       <nav className="space-y-2">
         {menuItems.map((item) => {
-          // LOGIKA KRUSIAL: Menu "Pinjaman Saya" tetap dianggap aktif jika kita di halaman DaftarPinjamanAktif
+          // Logika Aktif:
+          // 1. Path sama persis
+          // 2. Jika item adalah PinjamanSaya, aktif juga jika di DaftarPinjamanAktif
+          // 3. Jika item adalah PinjamanSaya, aktif juga jika di halaman Detail Status Pengajuan (/StatusPengajuanDetail atau serupa)
           const isActuallyActive = 
             location.pathname === item.path || 
-            (item.path === '/PinjamanSaya' && location.pathname === '/DaftarPinjamanAktif');
+            (item.path === '/PinjamanSaya' && location.pathname.startsWith('/StatusPengajuanDetail'));
 
           return (
             <NavLink

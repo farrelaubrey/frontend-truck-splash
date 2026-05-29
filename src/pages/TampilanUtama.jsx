@@ -4,10 +4,13 @@ function TampilanUtama() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
-      <nav className="bg-slate-950 text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <h1 className="text-xl font-bold tracking-tight">Truck Splash</h1>
+    // min-h-screen diganti menjadi h-screen dan overflow-hidden untuk mencegah scroll
+    <div className="h-screen overflow-hidden bg-slate-50 text-slate-900 font-sans flex flex-col">
+      
+      {/* NAVBAR: Tetap di atas */}
+      <nav className="bg-slate-950 text-white flex-shrink-0">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <h1 className="text-xl font-bold tracking-tight text-emerald-500">Truck Splash</h1>
 
           <div className="flex items-center gap-3">
             <button
@@ -27,49 +30,54 @@ function TampilanUtama() {
         </div>
       </nav>
 
-      <main className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.3fr_1fr] md:items-center">
-        <section className="space-y-8">
-          <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
+      {/* MAIN CONTENT: flex-1 akan mengambil sisa ruang yang ada */}
+      <main className="mx-auto grid max-w-7xl flex-1 gap-10 px-6 items-center md:grid-cols-[1.2fr_1fr] overflow-hidden py-4">
+        
+        {/* SECTION KIRI: Teks Utama */}
+        <section className="space-y-6">
+          <h2 className="text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             Pinjaman Cepat & <br />
-            <span className="text-emerald-600">Transparan</span> untuk UMKM Indonesia
+            <span className="text-emerald-600">Transparan</span> <br /> 
+            untuk UMKM
           </h2>
 
-          <p className="text-lg text-slate-600">
+          <p className="text-lg text-slate-600 max-w-md">
             Memberdayakan UMKM Indonesia dengan akses permodalan yang cepat,
             aman, dan terpercaya.
           </p>
 
-          <div className="flex gap-4">
-            <div className="flex-1 rounded-3xl bg-white p-6 shadow-sm border border-slate-100">
-              <p className="text-xl font-bold text-[#0f172a]">500k+</p>
-              <p className="text-sm text-slate-500 font-medium">UMKM terbantu</p>
+          <div className="flex gap-4 max-w-md">
+            <div className="flex-1 rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+              <p className="text-xl font-black text-[#0f172a]">500k+</p>
+              <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">UMKM terbantu</p>
             </div>
 
-            <div className="flex-1 rounded-3xl bg-white p-6 shadow-sm border border-slate-100">
-              <p className="text-xl font-bold text-[#0f172a]">Rp 4.2T</p>
-              <p className="text-sm text-slate-500 font-medium">Total pendanaan</p>
+            <div className="flex-1 rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+              <p className="text-xl font-black text-[#0f172a]">Rp 4.2T</p>
+              <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Total pendanaan</p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-[2rem] bg-white shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100">
+        {/* SECTION KANAN: Gambar & Highlight - Ukuran disesuaikan agar tidak overflow */}
+        <section className="rounded-[2.5rem] bg-white shadow-2xl shadow-slate-200/50 overflow-hidden border border-slate-100 flex flex-col h-full max-h-[500px]">
           <img
             src="/rectangle9.png"
             alt="UMKM"
-            className="w-full h-80 object-cover" 
+            className="w-full flex-1 object-cover min-h-0" 
           />
 
-          <div className="p-8">
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">Bunga mulai</p>
-            <p className="text-4xl font-black text-emerald-600">
-              1.2% / bulan
-            </p>
-            {/* Tombol Ajukan Sekarang telah dihapus agar fokus pada informasi bunga saja */}
+          <div className="p-8 bg-white">
+            <p className="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em] mb-1">Bunga mulai</p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-4xl font-black text-emerald-600">1.2%</p>
+              <p className="text-slate-400 font-bold">/ bulan</p>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="mt-10 text-center text-xs font-bold text-slate-400 py-10 tracking-widest uppercase">
+      <footer className="flex-shrink-0 text-center text-[10px] font-black text-slate-300 py-6 tracking-[0.3em] uppercase">
         Truck Splash &copy; 2026
       </footer>
     </div>
