@@ -145,7 +145,7 @@ export const ProductCard = () => {
   const getPaket = async () => {
     try {
 
-      const response = await api.get("/api/paket-pinjaman");
+      const response = await api.get("/paket-pinjaman");
 
       setPaket(response.data.data);
 

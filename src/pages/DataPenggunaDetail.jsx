@@ -1,11 +1,60 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import api from "../api/axios";
 import { SidebarAdmin } from "../components/SidebarAdmin";
 import { ArrowLeft, Pencil, Ban, MoreVertical } from "lucide-react";
 
 export default function DataPenggunaDetail() {
   const navigate = useNavigate();
+  const { id } = useParams();
+  const [user, setUser] = useState(null);
+  const [pinjaman, setPinjaman] = useState([]);
   const [showModal, setShowModal] = useState(false);
+
+
+  useEffect(() => {
+  fetchDetail();
+}, []);
+
+
+const fetchDetail = async () => {
+  try {
+    const res = await api.get(
+      `/admin/pengguna/${id}`
+    );
+
+    setUser(res.data.user);
+    setPinjaman(res.data.pinjaman);
+
+    console.log(res.data);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const bekukanAkun = async () => {
+  try {
+    await api.put(
+      `/admin/pengguna/${id}/bekukan`
+    );
+
+    alert("Akun berhasil dibekukan");
+
+    fetchDetail();
+    setShowModal(false);
+
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+if (!user) {
+  return (
+    <div className="p-10">
+      Loading...
+    </div>
+  );
+}
 
   return (
     <div className="flex min-h-screen bg-[#F8FAFC]">
@@ -32,14 +81,22 @@ export default function DataPenggunaDetail() {
             <div>
               <div className="flex items-center gap-4 mb-2">
                 <h1 className="text-5xl font-black text-slate-900 tracking-tight">
-                  Ahmad Setiadi
+                  {user.nama_lengkap}
                 </h1>
-                <span className="bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">
-                  Aktif
+                <span
+                  className={`px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest ${
+                    user.status_akun === "aktif"
+                      ? "bg-green-100 text-green-700"
+                      : "bg-red-100 text-red-700"
+                  }`}
+                >
+                  {user.status_akun}
                 </span>
+
+                
               </div>
               <p className="text-slate-400 font-medium tracking-wide">
-                User ID: <span className="text-slate-600">FF-2023-08942</span>
+                User ID: <span className="text-slate-600">{user.id_user}</span>
               </p>
             </div>
           </div>
@@ -47,22 +104,71 @@ export default function DataPenggunaDetail() {
           {/* RIGHT */}
           <div className="flex gap-4">
             <button
-              onClick={() => navigate("/DataPengguna/1/edit")}
+              onClick={() =>
+               navigate(`/DataPengguna/${user.id_user}/edit`) }
               className="px-8 py-4 rounded-2xl border border-slate-200 bg-white font-black text-sm flex items-center gap-3 hover:bg-slate-50 transition shadow-sm text-slate-700"
             >
               <Pencil size={18} />
               Ubah Data
             </button>
 
-            <button
-              onClick={() => setShowModal(true)}
-              className="px-8 py-4 rounded-2xl bg-red-600 text-white font-black text-sm flex items-center gap-3 hover:bg-red-700 transition shadow-md"
-            >
-              <Ban size={18} />
-              Bekukan Akun
-            </button>
+<button
+  onClick={bekukanAkun}
+  className="h-16 rounded-2xl bg-red-600 text-white font-black hover:bg-red-700 transition shadow-lg shadow-red-200"
+>
+  Ya, Bekukan Akun
+</button>
           </div>
         </div>
+
+        {/* CARD INFORMASI USER */}
+<div className="grid grid-cols-4 gap-6 mb-8">
+
+  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+    <p className="text-xs text-slate-400 mb-2">
+      Email
+    </p>
+    <p className="font-bold text-slate-800">
+      {user.email}
+    </p>
+  </div>
+
+  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+    <p className="text-xs text-slate-400 mb-2">
+      Nomor Telepon
+    </p>
+    <p className="font-bold text-slate-800">
+      {user.nomor_telpon}
+    </p>
+  </div>
+
+  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+    <p className="text-xs text-slate-400 mb-2">
+      Limit Pinjaman
+    </p>
+    <p className="font-bold text-slate-800">
+      Rp {Number(user.limit_pinjaman || 0).toLocaleString("id-ID")}
+    </p>
+  </div>
+
+  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+    <p className="text-xs text-slate-400 mb-2">
+      Status Akun
+    </p>
+
+    <p
+      className={`font-bold ${
+        user.status_akun === "aktif"
+          ? "text-green-600"
+          : "text-red-600"
+      }`}
+    >
+      {user.status_akun}
+    </p>
+  </div>
+
+</div>
+
 
         {/* TABLE SECTION */}
         <div className="bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm">
@@ -78,26 +184,47 @@ export default function DataPenggunaDetail() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-50">
-              <tr className="group hover:bg-slate-50/30 transition-colors cursor-default">
-                <td className="py-7 px-10 text-slate-500 font-medium">12 Aug 2023</td>
-                <td className="font-bold text-slate-800">#LN-008241</td>
-                <td className="font-black text-slate-900 text-lg">Rp 15.000.000</td>
-                <td className="text-slate-600 font-bold">12 Bulan</td>
-                <td>
-                  <span className="bg-green-100 text-green-700 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-tighter">
-                    Aktif
-                  </span>
-                </td>
-                <td className="px-10 text-right">
-                  <button
-                    className="p-2.5 rounded-xl hover:bg-slate-100 transition-all text-slate-300 hover:text-slate-600"
-                  >
-                    <MoreVertical size={20} />
-                  </button>
-                </td>
-              </tr>
-            </tbody>
+           <tbody className="divide-y divide-slate-50">
+  {pinjaman.map((item) => (
+    <tr
+      key={item.id_pinjaman}
+      className="group hover:bg-slate-50/30 transition-colors"
+    >
+      <td className="py-7 px-10 text-slate-500 font-medium">
+        {new Date(
+          item.created_at
+        ).toLocaleDateString("id-ID")}
+      </td>
+
+      <td className="font-bold text-slate-800">
+        {item.id_pinjaman}
+      </td>
+
+      <td className="font-black text-slate-900 text-lg">
+        Rp{" "}
+        {Number(
+          item.jumlah_pinjaman
+        ).toLocaleString("id-ID")}
+      </td>
+
+      <td className="text-slate-600 font-bold">
+        {item.tenor} Bulan
+      </td>
+
+      <td>
+        <span className="bg-green-100 text-green-700 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase">
+          {item.status_pengajuan}
+        </span>
+      </td>
+
+      <td className="px-10 text-right">
+        <button className="p-2.5 rounded-xl hover:bg-slate-100">
+          <MoreVertical size={20} />
+        </button>
+      </td>
+    </tr>
+  ))}
+</tbody>
           </table>
         </div>
 
@@ -111,7 +238,8 @@ export default function DataPenggunaDetail() {
                 </div>
 
                 <h2 className="text-3xl font-black text-slate-900 mb-4 leading-tight">
-                  Bekukan Akun <br/> Ahmad Setiadi?
+                 Bekukan Akun <br/>
+                {user.nama_lengkap}?
                 </h2>
 
                 <p className="text-slate-500 font-medium mb-10 leading-relaxed px-4">

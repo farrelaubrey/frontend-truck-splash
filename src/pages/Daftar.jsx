@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import axios from "axios";
 import api from "../api/axios";
 
 export default function Daftar() {
@@ -54,10 +55,11 @@ export default function Daftar() {
 
     try {
       // ambil csrf sanctum
-      await api.get("/sanctum/csrf-cookie");
+      await axios.get("http://localhost:8000/sanctum/csrf-cookie",
+        { withCredentials: true });
 
       // register
-      await api.post("/api/register", formData);
+      await api.post("/register", formData);
 
       navigate("/login");
 

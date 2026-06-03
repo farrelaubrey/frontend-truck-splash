@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import api from "../api/axios";
+import axios from "axios";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -36,15 +37,17 @@ export default function Login() {
 
     const endpoint =
       mode === "admin"
-        ? "/api/login/admin"
-        : "/api/login/user";
+        ? "/login/admin"
+        : "/login/user";
 
     try {
 
       /**
        * ✅ WAJIB SANCTUM CSRF
        */
-      await api.get("/sanctum/csrf-cookie");
+      await axios.get("http://localhost:8000/sanctum/csrf-cookie", {
+        withCredentials: true
+      });
 
       /**
        * ✅ LOGIN REQUEST

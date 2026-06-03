@@ -36,9 +36,7 @@ export default function VerifikasiPengajuan() {
 
     try {
 
-      const response = await api.get(
-        '/admin/pengajuan'
-      );
+      const response = await api.get('/admin/pengajuan');
 
       setSummary(response.data.summary);
 
